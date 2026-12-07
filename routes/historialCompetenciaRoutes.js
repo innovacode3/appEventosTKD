@@ -326,7 +326,7 @@ router.get('/historialCompetencia/cinturones/:id_evento/:genero/:categoria', (re
 //Obtener los titulos de las competencias para combate
 router.get('/historialCompetencia/obtenerTitulo', (req, res) => {
     const sql = `SELECT DISTINCT titulo_evento, id_evento FROM historial_resultado_combate 
-                 WHERE modalidad_evento = 'Combate' OR modalidad_evento = 'Combate y Poomsae'`;
+                 WHERE modalidad_evento = 'Combate' OR modalidad_evento = 'Combate'`;
     db.query(sql, (err, result) => {
         if (err) {
             console.error("Error al obtener los resultados: ", err.message)
@@ -340,7 +340,7 @@ router.get('/historialCompetencia/obtenerTitulo', (req, res) => {
 //Obtener los titulos de las competencias para poomsae
 router.get('/historialCompetencia/obtenerTitulo/poomsae', (req, res) => {
     const sql = `SELECT DISTINCT titulo_evento, id_evento FROM historial_resultado_poomsae 
-                 WHERE modalidad_evento = 'Poomsae' OR modalidad_evento = 'Combate y Poomsae'`;
+                 WHERE modalidad_evento = 'Poomsae' OR modalidad_evento = 'Poomsae'`;
     db.query(sql, (err, result) => {
         if (err) {
             console.error("Error al obtener los resultados: ", err.message)
