@@ -347,7 +347,7 @@ router.get('/historialCompetencia/obtenerAnio/combate', async (req, res) => {
 })
 
 //Obtener los titulos de las competencias para combate
-router.get('/historialCompetencia/obtenerTitulo', async (req, res) => {
+router.get('/historialCompetencia/obtenerTitulo/:anio', async (req, res) => {
     try {
         const { anio } = req.params;
 
