@@ -4,6 +4,9 @@ const dbConnect = require("../db/connect");
 const router = express.Router()
 const db = dbConnect();
 
+//Conexion supabase
+const supabase = require('../db/supabaseClient');
+
 //Obtener todos los datos de historial combate por id
 router.get('/historialCombate/:id', (req, res) => {
     const {id} = req.params;
@@ -322,19 +325,57 @@ router.get('/historialCompetencia/cinturones/:id_evento/:genero/:categoria', (re
   });
 });
 
+//Obtener los años de las fechas de ls competencias para combate y poomsae
+router.get('/historialCompetencia/obtenerAnio/combate', async (req, res) => {
+    try {
+        const { data, error } = await supabase.rpc(
+            'obtener_anios_historial_combate'
+        );
+
+        if (error) throw error;
+
+        return res.status(200).json(data);
+
+    } catch (error) {
+        console.error('Error al obtener años:', error);
+
+        return res.status(500).json({
+            mensaje: 'Error al obtener los años de eventos',
+            error: error.message
+        });
+    }
+})
 
 //Obtener los titulos de las competencias para combate
-router.get('/historialCompetencia/obtenerTitulo', (req, res) => {
-    const sql = `SELECT DISTINCT titulo_evento, id_evento FROM historial_resultado_combate 
-                 WHERE modalidad_evento = 'Combate' OR modalidad_evento LIKE '%"Combate"%'`;
-    db.query(sql, (err, result) => {
-        if (err) {
-            console.error("Error al obtener los resultados: ", err.message)
-            return res.status(500).json({ error: "Error al obtener los datos" });
+router.get('/historialCompetencia/obtenerTitulo', async (req, res) => {
+    try {
+        const { anio } = req.params;
+
+        if (!/^\d{4}$/.test(anio)) {
+            return res.status(400).json({
+                mensaje: 'El año proporcionado no es válido'
+            });
         }
-        //Mostramos un array así sea vacío
-        res.json(result.rows);
-    })
+
+        const { data, error } = await supabase.rpc(
+            'obtener_titulos_historial_combate',
+            {
+                p_anio: Number(anio)
+            }
+        );
+
+        if (error) throw error;
+
+        return res.status(200).json(data);
+
+    } catch (error) {
+        console.error('Error al obtener títulos:', error);
+
+        return res.status(500).json({
+            mensaje: 'Error al obtener títulos de eventos',
+            error: error.message
+        });
+    }
 })
 
 //Obtener los titulos de las competencias para poomsae
