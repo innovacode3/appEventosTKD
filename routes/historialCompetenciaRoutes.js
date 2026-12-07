@@ -56,7 +56,13 @@ router.get('/historialCompetencia/combate/:titulo_evento/:nivel/:nombre_categori
                         WHEN ubicacion = 'SEGUNDO LUGAR' THEN 2
                         WHEN ubicacion = 'TERCER LUGAR' THEN 3
                         WHEN ubicacion = 'CUARTO LUGAR' THEN 4
-                        WHEN ubicacion = 'NADA' THEN 5
+                        WHEN ubicacion = 'QUINTO LUGAR' THEN 5
+                        WHEN ubicacion = 'SEXTO LUGAR' THEN 6
+                        WHEN ubicacion = 'SEPTIMO LUGAR' THEN 7
+                        WHEN ubicacion = 'OCTAVO LUGAR' THEN 8
+                        WHEN ubicacion = 'NOVENO LUGAR' THEN 9
+                        WHEN ubicacion = 'DECIMO LUGAR' THEN 10
+                        WHEN ubicacion = 'NADA' THEN 11
                         ELSE 6
                     END`;
     db.query(sql, [titulo_evento, nivel, nombre_categoria, peso_categoria, genero], (err, result) => {
