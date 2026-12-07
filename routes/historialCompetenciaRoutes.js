@@ -50,14 +50,14 @@ router.get('/historialCompetencia/combate/:titulo_evento/:nivel/:nombre_categori
                     END AS ubicacion
                 FROM historial_resultado_combate
                 WHERE titulo_evento = $1 AND nivel = $2 AND nombre_categoria = $3 AND peso_categoria = $4 AND genero = $5
-                      AND ubicacion != 'NADA'
                 ORDER BY
                     CASE 
                         WHEN ubicacion = 'PRIMER LUGAR' THEN 1
                         WHEN ubicacion = 'SEGUNDO LUGAR' THEN 2
                         WHEN ubicacion = 'TERCER LUGAR' THEN 3
                         WHEN ubicacion = 'CUARTO LUGAR' THEN 4
-                        ELSE 5
+                        WHEN ubicacion = 'NADA' THEN 5
+                        ELSE 6
                     END`;
     db.query(sql, [titulo_evento, nivel, nombre_categoria, peso_categoria, genero], (err, result) => {
         if (err) {
