@@ -32,7 +32,6 @@ app.use(cors(corsOptions));*/
 app.use(cors());
 
 //Middleware general
-app.use(express.json());
 app.use(bodyParser.json());
 app.use(express.json({ limit: '50mb' })); // Middleware para parsear JSON en el body de las peticiones
 
