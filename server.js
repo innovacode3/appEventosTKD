@@ -1,3 +1,7 @@
+// server.js
+// Cargar variables de entorno PRIMERO
+require('dotenv').config();
+
 const express = require('express');
 const cors = require("cors");
 const bodyParser = require("body-parser");
@@ -15,7 +19,6 @@ const poomsaeResultado = require("./routes/poomsaeResultado");
 const historialCompetencia = require("./routes/historialCompetenciaRoutes");
 const festivalInscripcionRoutes = require("./routes/festivalInscripcionRoutes");
 const campamentoInscripcionRoutes = require("./routes/campementoInscripcionRoutes");
-require('dotenv').config();
 
 const app = express();
 //const port = 5000;
